@@ -40,9 +40,9 @@ function handleProjectForm(req: Request, res: Response, isUpdate = false) {
   });
 
   busboy.on('field', (fieldname: string, val: string) => {
-    if (fieldname === 'tags') {
-      if (!fields.tags) fields.tags = [];
-      fields.tags.push(val);
+    if (fieldname === 'tags' || fieldname === 'types') {
+      if (!fields[fieldname]) fields[fieldname] = [];
+      fields[fieldname].push(val);
     } else {
       fields[fieldname] = val;
     }
