@@ -6,6 +6,7 @@ import experienceRoutes from './routes/experience';
 import adminRoutes from './routes/admin';
 import projectRoutes from './routes/project';
 import viewsRoutes from './routes/views';
+import profileRoutes from './routes/profile';
 import path from 'path';
 
 // Load environment variables
@@ -30,6 +31,7 @@ app.use('/api/experience', experienceRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/views', viewsRoutes);
+app.use('/api/profile', profileRoutes);
 
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
